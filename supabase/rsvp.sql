@@ -152,6 +152,10 @@ language plpgsql security definer set search_path = public as $$
 declare
   found record;
 begin
+  -- Fechado o prazo, a busca também fecha: senão a API seguiria expondo grupo e presença.
+  if now() >= timestamptz '2027-01-05 00:00:00-03' then
+    return jsonb_build_object('reason', 'closed');
+  end if;
   if rsvp_throttled() then
     return jsonb_build_object('reason', 'throttled');
   end if;
@@ -194,7 +198,8 @@ declare
   found record;
   answer jsonb;
 begin
-  if now() >= timestamptz '2026-12-01 00:00:00-03' then
+  -- Prazo real (o site divulga 10/12 de propósito; ver RSVP_CLOSES_AT em wedding.ts).
+  if now() >= timestamptz '2027-01-05 00:00:00-03' then
     return jsonb_build_object('reason', 'closed');
   end if;
   if rsvp_throttled() then

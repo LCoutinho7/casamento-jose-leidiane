@@ -33,7 +33,7 @@ Projeto `nxxfvtzdvvnvrlyevfzk`. O site usa a chave publicável e só enxerga o q
 - Quem modera está na função `is_admin()`. Mudar de moderador é editar essa função.
 - RSVP: a confirmação é da pessoa, não do grupo. Um acompanhante de casal é uma linha com dois vínculos, então não há como confirmá-lo duas vezes.
 - O público não lê nem grava `guests`. Só passa por `rsvp_lookup` e `rsvp_respond`, que exigem nome e sobrenome, só alteram presença e só dentro do grupo encontrado. Criar convidado é exclusivo do painel.
-- Depois de 30/11/2026 o banco recusa respostas; o painel continua editando.
+- Depois de 04/01/2027 o banco recusa buscas e respostas; o painel continua editando. O site divulga 10/12/2026 como prazo, de propósito, para adiantar as confirmações.
 - Criança (`is_child`) não entra no total nem no buffet.
 
 ## Painel

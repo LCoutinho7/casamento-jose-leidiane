@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { CalendarClock, Check, Heart, Search, X } from 'lucide-react';
-import { RSVP_DEADLINE, RSVP_DEADLINE_LABEL } from '../../data/wedding';
+import { RSVP_CLOSES_AT, RSVP_DEADLINE, RSVP_DEADLINE_LABEL } from '../../data/wedding';
 import { rsvpLookup, rsvpRespond, type RsvpPerson, type RsvpReason } from '../../lib/api';
 import { cn } from '../../lib/cn';
 import { Button } from '../ui/Button';
@@ -112,7 +112,9 @@ function PersonRow({
 
 export function Rsvp() {
   const remaining = Math.ceil((RSVP_DEADLINE.getTime() - Date.now()) / DAY);
-  const expired = remaining <= 0;
+  // Passado o prazo divulgado, o formulário segue aberto até o prazo real; só a copy muda.
+  const overdue = remaining <= 0;
+  const expired = Date.now() > RSVP_CLOSES_AT.getTime();
 
   const [name, setName] = useState('');
   const [group, setGroup] = useState<RsvpPerson[] | null>(null);
@@ -188,6 +190,11 @@ export function Rsvp() {
                   <strong className="font-semibold text-ink">{RSVP_DEADLINE_LABEL}</strong>. Se ainda não respondeu,
                   fale direto com os noivos.
                 </>
+              ) : overdue ? (
+                <>
+                  O prazo foi <strong className="font-semibold text-ink">{RSVP_DEADLINE_LABEL}</strong>. Se ainda não
+                  respondeu, busque seu nome e confirme agora: estamos fechando os números com o buffet.
+                </>
               ) : (
                 <>
                   Busque seu nome para responder por você e por quem está no seu convite. O prazo é{' '}
@@ -198,7 +205,13 @@ export function Rsvp() {
           />
           <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-clay/30 px-5 py-2 font-mono text-xs tracking-[0.2em] text-clay uppercase">
             <CalendarClock className="size-3.5" />
-            {expired ? 'Prazo encerrado' : `Faltam ${remaining} dias para confirmar`}
+            {expired
+              ? 'Prazo encerrado'
+              : overdue
+                ? 'Últimos dias para confirmar'
+                : remaining === 1
+                  ? 'Último dia para confirmar'
+                  : `Faltam ${remaining} dias para confirmar`}
           </p>
         </div>
 

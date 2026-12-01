@@ -2,9 +2,11 @@ import type { FaqItem, GalleryPhoto, GiftQuota, StoryChapter, Venue } from '../t
 
 export const WEDDING_DATE = new Date('2027-01-16T16:30:00-03:00');
 export const WEDDING_DATE_LABEL = '16 de janeiro de 2027';
-// Prazo final definido pelos noivos; depois dele o buffet é fechado.
-export const RSVP_DEADLINE = new Date('2026-11-30T23:59:59-03:00');
-export const RSVP_DEADLINE_LABEL = '30 de novembro de 2026';
+// Prazo divulgado aos convidados: é ele que aparece no site, para ninguém deixar para depois.
+export const RSVP_DEADLINE = new Date('2026-12-10T23:59:59-03:00');
+export const RSVP_DEADLINE_LABEL = '10 de dezembro de 2026';
+// Prazo real, combinado com os noivos: o formulário e o banco (supabase/rsvp.sql) aceitam até aqui.
+export const RSVP_CLOSES_AT = new Date('2027-01-04T23:59:59-03:00');
 
 export const COUPLE = {
   groom: 'José',
