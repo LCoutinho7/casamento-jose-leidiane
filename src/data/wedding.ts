@@ -136,10 +136,6 @@ export const GIFT_QUOTAS: GiftQuota[] = [
 
 export const FAQ: FaqItem[] = [
   {
-    question: 'Até quando devo confirmar minha presença?',
-    answer: `A confirmação precisa ser feita até ${RSVP_DEADLINE_LABEL}. Depois dessa data fechamos os números com o buffet e não conseguimos incluir novos convidados.`,
-  },
-  {
     question: 'Posso levar acompanhante?',
     answer: 'Os acompanhantes de cada convite aparecerão nominalmente na confirmação de presença. Em caso de dúvida, fale com os noivos com antecedência.',
   },
