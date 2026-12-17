@@ -1,13 +1,11 @@
 import { useState, type FormEvent } from 'react';
-import { CalendarClock, Check, Heart, Search, X } from 'lucide-react';
-import { RSVP_CLOSES_AT, RSVP_DEADLINE, RSVP_DEADLINE_LABEL } from '../../data/wedding';
+import { Check, Heart, Search, X } from 'lucide-react';
+import { RSVP_CLOSES_AT } from '../../data/wedding';
 import { rsvpLookup, rsvpRespond, type RsvpPerson, type RsvpReason } from '../../lib/api';
 import { cn } from '../../lib/cn';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Field';
 import { SectionHeading } from '../ui/SectionHeading';
-
-const DAY = 24 * 60 * 60 * 1000;
 
 type Choice = 'confirmed' | 'declined';
 
@@ -111,9 +109,6 @@ function PersonRow({
 }
 
 export function Rsvp() {
-  const remaining = Math.ceil((RSVP_DEADLINE.getTime() - Date.now()) / DAY);
-  // Passado o prazo divulgado, o formulário segue aberto até o prazo real; só a copy muda.
-  const overdue = remaining <= 0;
   const expired = Date.now() > RSVP_CLOSES_AT.getTime();
 
   const [name, setName] = useState('');
@@ -184,35 +179,11 @@ export function Rsvp() {
             eyebrow="Sua presença"
             title="Confirmação de presença"
             description={
-              expired ? (
-                <>
-                  O prazo de confirmação encerrou em{' '}
-                  <strong className="font-semibold text-ink">{RSVP_DEADLINE_LABEL}</strong>. Se ainda não respondeu,
-                  fale direto com os noivos.
-                </>
-              ) : overdue ? (
-                <>
-                  O prazo foi <strong className="font-semibold text-ink">{RSVP_DEADLINE_LABEL}</strong>. Se ainda não
-                  respondeu, busque seu nome e confirme agora: estamos fechando os números com o buffet.
-                </>
-              ) : (
-                <>
-                  Busque seu nome para responder por você e por quem está no seu convite. O prazo é{' '}
-                  <strong className="font-semibold text-ink">{RSVP_DEADLINE_LABEL}</strong>.
-                </>
-              )
+              expired
+                ? 'O prazo de confirmação já encerrou. Se ainda não respondeu, fale direto com os noivos.'
+                : 'Busque seu nome para responder por você e por quem está no seu convite. Sua resposta é muito importante para organizarmos tudo e fechar a lista do buffet!'
             }
           />
-          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-clay/30 px-5 py-2 font-mono text-xs tracking-[0.2em] text-clay uppercase">
-            <CalendarClock className="size-3.5" />
-            {expired
-              ? 'Prazo encerrado'
-              : overdue
-                ? 'Últimos dias para confirmar'
-                : remaining === 1
-                  ? 'Último dia para confirmar'
-                  : `Faltam ${remaining} dias para confirmar`}
-          </p>
         </div>
 
         {!expired && (
